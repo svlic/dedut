@@ -24,6 +24,12 @@
 
 受保护的原件无法转发时，manual 仅收到错误和链接。若连报告也发不出去，程序保留读取位置，下轮重新处理。Telegram 发送和本地提交无法原子完成，中途退出或网络超时可能导致重复发送。
 
+## 多架构镜像
+
+推送到 `main` 或在 GitHub Actions 的 **Docker image** 中手动运行 `main` 时，工作流会将 `linux/amd64` 和 `linux/arm64` 镜像发布到 GHCR，标签为 `latest` 和 `sha-<短提交号>`。PR 和手动运行的其他分支只构建，不发布。
+
+首次发布后，可将 `compose.yaml` 中的 `build: .` 替换为 `image: ghcr.io/svlic/dedut:latest`，并把启动步骤中的 `docker compose build` 换成 `docker compose pull`。Docker 会自动选择对应架构。若镜像为私有，需先执行 `docker login ghcr.io`。
+
 ## 本地测试
 
 使用 Python 3.11+，执行 `python -m pip install -r requirements.txt` 和 `python -m unittest -v`。测试使用模拟 Telegram 客户端，无需登录。
