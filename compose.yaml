@@ -1,6 +1,6 @@
 services:
   dedut:
-    build: .
+    image: ghcr.io/svlic/dedut:latest
     init: true
     restart: unless-stopped
     env_file: .env

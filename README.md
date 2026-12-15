@@ -15,7 +15,7 @@
 ## Docker Compose 启动
 
 1. 执行 `cp .env.example .env`，填写四个频道的 `-100…` ID 或公开 `@username`。账号需能读取 source、向三个目标发文及媒体。程序内置了 Telegram API ID 和 Hash。如需覆盖，请填写从 [my.telegram.org](https://my.telegram.org) 获取的 `TELEGRAM_API_ID` 和 `TELEGRAM_API_HASH`。旧版 `DEDUT_API_ID` 和 `DEDUT_API_HASH` 仍有效，优先使用非空的 `TELEGRAM_*` 配置。不要分享 `.env` 和登录会话。
-2. 执行 `docker compose build`，然后执行 `docker compose run --rm dedut`，按提示输入手机号、验证码及两步验证密码。看到「开始监听」后按 Ctrl+C 退出。
+2. 执行 `docker compose pull`，然后执行 `docker compose run --rm dedut`，按提示输入手机号、验证码及两步验证密码。看到「开始监听」后按 Ctrl+C 退出。若镜像为私有，需先执行 `docker login ghcr.io`。
 3. 执行 `docker compose up -d`，用 `docker compose logs -f dedut` 查看运行情况。
 
 首次启动从 source 末尾开始，不导入旧消息。每轮扫描后等 5 秒，末尾相册连续两次读取成员不变再处理。重启后从 SQLite 记录的位置补读离线消息。忽略服务通知，不追踪编辑和删除。
@@ -26,9 +26,7 @@
 
 ## 多架构镜像
 
-推送到 `main` 或在 GitHub Actions 的 **Docker image** 中手动运行 `main` 时，工作流会将 `linux/amd64` 和 `linux/arm64` 镜像发布到 GHCR，标签为 `latest` 和 `sha-<短提交号>`。PR 和手动运行的其他分支只构建，不发布。
-
-首次发布后，可将 `compose.yaml` 中的 `build: .` 替换为 `image: ghcr.io/svlic/dedut:latest`，并把启动步骤中的 `docker compose build` 换成 `docker compose pull`。Docker 会自动选择对应架构。若镜像为私有，需先执行 `docker login ghcr.io`。
+推送到 `main` 或在 GitHub Actions 的 **Docker image** 中手动运行 `main` 时，工作流会将 `linux/amd64` 和 `linux/arm64` 镜像发布到 GHCR，标签为 `latest` 和 `sha-<短提交号>`。PR 和手动运行的其他分支只构建，不发布。`compose.yaml` 使用 `ghcr.io/svlic/dedut:latest`，Docker 会自动选择对应架构。本地改代码后可用 `docker compose build` 覆盖该镜像。
 
 ## 本地测试
 
