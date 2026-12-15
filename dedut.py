@@ -82,7 +82,9 @@ async def scan(client, db, chats, previous_tail):
 
 async def run():
     Path("data").mkdir(exist_ok=True)
-    client = TelegramClient("data/dedut", int(os.environ["DEDUT_API_ID"]), os.environ["DEDUT_API_HASH"])
+    api_id = os.getenv("TELEGRAM_API_ID") or os.getenv("DEDUT_API_ID") or "16623"
+    api_hash = os.getenv("TELEGRAM_API_HASH") or os.getenv("DEDUT_API_HASH") or "8c9dbfe58437d1739540f5d53c72ae4b"
+    client = TelegramClient("data/dedut", int(api_id), api_hash)
     async with client:
         await client.get_dialogs()  # Cache access hashes for private channel IDs.
         chats = {}

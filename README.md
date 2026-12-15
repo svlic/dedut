@@ -14,7 +14,7 @@
 
 ## Docker Compose 启动
 
-1. 执行 `cp .env.example .env`，填写从 [my.telegram.org](https://my.telegram.org) 获取的 API ID、API Hash 和四个频道的 `-100…` ID 或公开 `@username`。账号需能读取 source、向三个目标发文及媒体。不要分享 `.env` 和登录会话。
+1. 执行 `cp .env.example .env`，填写四个频道的 `-100…` ID 或公开 `@username`。账号需能读取 source、向三个目标发文及媒体。程序内置了 Telegram API ID 和 Hash。如需覆盖，请填写从 [my.telegram.org](https://my.telegram.org) 获取的 `TELEGRAM_API_ID` 和 `TELEGRAM_API_HASH`。旧版 `DEDUT_API_ID` 和 `DEDUT_API_HASH` 仍有效，优先使用非空的 `TELEGRAM_*` 配置。不要分享 `.env` 和登录会话。
 2. 执行 `docker compose build`，然后执行 `docker compose run --rm dedut`，按提示输入手机号、验证码及两步验证密码。看到「开始监听」后按 Ctrl+C 退出。
 3. 执行 `docker compose up -d`，用 `docker compose logs -f dedut` 查看运行情况。
 
