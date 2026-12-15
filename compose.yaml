@@ -1,0 +1,10 @@
+services:
+  dedut:
+    build: .
+    init: true
+    restart: unless-stopped
+    env_file: .env
+    volumes:
+      - dedut-data:/app/data
+volumes:
+  dedut-data:
